@@ -1,5 +1,7 @@
 from rest_framework import viewsets
 from rest_framework.permissions import AllowAny, IsAuthenticated
+from rest_framework.filters import SearchFilter
+from django_filters.rest_framework import DjangoFilterBackend
 
 from .models import Service, Project
 from .serializers import ServiceSerializer, ProjectSerializer
@@ -13,6 +15,8 @@ class ServiceViewSet(viewsets.ReadOnlyModelViewSet):
     permission_classes = [AllowAny]
     pagination_class = ServicePagination
     filterset_class = ServiceFilter
+    filter_backends = [DjangoFilterBackend, SearchFilter]
+    search_fields = ['name']
 
 
 class ProjectViewSet(viewsets.ModelViewSet):
