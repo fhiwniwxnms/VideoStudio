@@ -1,4 +1,5 @@
 from django.db import models
+from simple_history.models import HistoricalRecords
 
 
 class ServiceCategory(models.Model):
@@ -20,6 +21,8 @@ class Service(models.Model):
     rush = models.BooleanField(default=False)
     max_days = models.PositiveIntegerField(default=1)
     archived = models.BooleanField(default=False)
+
+    history = HistoricalRecords()
 
     def __str__(self):
         return self.name
