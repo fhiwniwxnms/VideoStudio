@@ -3,12 +3,14 @@ from rest_framework.permissions import AllowAny, IsAuthenticated
 
 from .models import Service, Project
 from .serializers import ServiceSerializer, ProjectSerializer
+from .pagination import ServicePagination
 
 
 class ServiceViewSet(viewsets.ReadOnlyModelViewSet):
-    queryset = Service.objects.all().order_by('id')
+    queryset = Service.objects.all().order_by('name', 'id')
     serializer_class = ServiceSerializer
     permission_classes = [AllowAny]
+    pagination_class = ServicePagination
 
 
 class ProjectViewSet(viewsets.ModelViewSet):
