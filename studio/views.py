@@ -4,6 +4,7 @@ from rest_framework.permissions import AllowAny, IsAuthenticated
 from .models import Service, Project
 from .serializers import ServiceSerializer, ProjectSerializer
 from .pagination import ServicePagination
+from .filters import ServiceFilter
 
 
 class ServiceViewSet(viewsets.ReadOnlyModelViewSet):
@@ -11,6 +12,7 @@ class ServiceViewSet(viewsets.ReadOnlyModelViewSet):
     serializer_class = ServiceSerializer
     permission_classes = [AllowAny]
     pagination_class = ServicePagination
+    filterset_class = ServiceFilter
 
 
 class ProjectViewSet(viewsets.ModelViewSet):
