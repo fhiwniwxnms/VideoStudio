@@ -29,9 +29,22 @@ class ProjectSerializer(serializers.ModelSerializer):
         service = attrs['service']
         budget = attrs['budget']
 
+        # Правило 1. Бюджет не должен быть меньше минимального
         if budget < service.min_budget:
             raise serializers.ValidationError({
                 'budget': f'Минимальный бюджет для этой услуги: {service.min_budget}'
+            })
+
+        # Правило 2. Срок выполнения должен быть не меньше одного дня
+        if service.max_days < 1:
+            raise serializers.ValidationError({
+                'service': 'Нельзя создать проект: срок выполнения услуги должен быть не меньше одного дня.'
+            })
+
+        # Правило 3. Нельзя создавать проект на архивную услугу
+        if service.archived:
+            raise serializers.ValidationError({
+                'service': 'Нельзя создать проект на архивную услугу.'
             })
 
         return attrs
