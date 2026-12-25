@@ -36,6 +36,20 @@ class ServiceViewSet(viewsets.ReadOnlyModelViewSet):
         return Response(serializer.data)
 
     @action(
+        methods=['GET'],
+        detail=False,
+        url_path=r'category/(?P<category_id>\d+)'
+    )
+    def by_category(self, request, category_id=None):
+        """Возвращает услуги выбранного направления"""
+        services = Service.objects.filter(
+            category_id=category_id
+        ).order_by('name', 'id')
+
+        serializer = self.get_serializer(services, many=True)
+        return Response(serializer.data)
+
+    @action(
         methods=['POST'],
         detail=True,
         url_path='create-projects',
@@ -74,7 +88,14 @@ class ProjectViewSet(viewsets.ModelViewSet):
     http_method_names = ['get', 'post', 'delete', 'head', 'options']
 
     def get_queryset(self):
-        """Возвращает заявки только текущего пользователя"""
-        return Project.objects.filter(
+        """Возвращает заявки текущего пользователя с возможностью фильтрации"""
+        queryset = Project.objects.filter(
             owner=self.request.user
         ).order_by('id')
+
+        service_id = self.request.query_params.get('service')
+
+        if service_id:
+            queryset = queryset.filter(service_id=service_id)
+
+        return queryset
