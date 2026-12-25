@@ -1,8 +1,13 @@
+"""Фильтры для поиска и отбора услуг студии видеомонтажа"""
+
 import django_filters
+
 from .models import Service
 
 
 class ServiceFilter(django_filters.FilterSet):
+    """Фильтры услуг по категории, бюджету, срокам и статусу"""
+
     category = django_filters.NumberFilter(
         field_name='category'
     )
@@ -26,6 +31,8 @@ class ServiceFilter(django_filters.FilterSet):
     )
 
     class Meta:
+        """Настройки фильтрации услуг"""
+
         model = Service
         fields = [
             'category',

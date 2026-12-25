@@ -1,12 +1,19 @@
-from django.contrib.auth.models import User
+"""Автоматические тесты API студии видеомонтажа"""
+
+from django.contrib.auth import get_user_model
 from rest_framework.test import APITestCase
 
 from .models import ServiceCategory, Service, Project
 
 
+User = get_user_model()
+
+
 class ProjectAPITests(APITestCase):
+    """Тесты создания и получения заявок на проекты"""
 
     def setUp(self):
+        """Создаёт пользователей, категорию и услугу для тестов"""
         # Создаём двух пользователей
         self.user1 = User.objects.create_user(
             username='user1',
@@ -32,6 +39,7 @@ class ProjectAPITests(APITestCase):
         self.url = '/api/projects/'
 
     def test_create_project_success(self):
+        """Проверяет успешное создание заявки"""
         # Корректный POST создаёт заявку с правильным владельцем
         self.client.force_authenticate(user=self.user1)
 
@@ -49,6 +57,7 @@ class ProjectAPITests(APITestCase):
         self.assertEqual(project.budget, 5000)
 
     def test_create_project_invalid_budget(self):
+        """Проверяет отклонение заявки с недостаточным бюджетом"""
         # Бюджет ниже минимального не создаёт заявку
         self.client.force_authenticate(user=self.user1)
 
@@ -63,6 +72,7 @@ class ProjectAPITests(APITestCase):
         self.assertEqual(Project.objects.count(), 0)
 
     def test_create_project_without_authentication(self):
+        """Проверяет запрет создания заявки без авторизации"""
         # Неавторизованный пользователь не может создать заявку
         response = self.client.post(self.url, {
             'service': self.service.id,
@@ -74,6 +84,7 @@ class ProjectAPITests(APITestCase):
         self.assertEqual(Project.objects.count(), 0)
 
     def test_user_sees_only_own_projects(self):
+        """Проверяет получение пользователем только своих заявок"""
         # Пользователь видит только свои заявки
         Project.objects.create(
             service=self.service,

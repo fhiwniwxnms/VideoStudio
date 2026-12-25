@@ -1,5 +1,9 @@
+"""Маршруты API приложения студии видеомонтажа"""
+
 from rest_framework.routers import DefaultRouter
-from .views import ServiceViewSet, ProjectViewSet
+
+from .views import ProjectViewSet, ServiceViewSet
+
 
 router = DefaultRouter()
 

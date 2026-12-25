@@ -1,0 +1,12 @@
+[MAIN]
+load-plugins=pylint_django
+django-settings-module=config.settings
+ignore=migrations,manage.py
+ignore-patterns=.*\.pyc$
+recursive=yes
+fail-under=9
+
+[FORMAT]
+max-line-length=100
+
+[MESSAGES CONTROL]

@@ -1,9 +1,14 @@
+"""Модели данных студии видеомонтажа"""
+
+from django.conf import settings
+from django.core.validators import MinValueValidator
 from django.db import models
 from simple_history.models import HistoricalRecords
-from django.core.validators import MinValueValidator
 
 
 class ServiceCategory(models.Model):
+    """Категория услуг видеомонтажа"""
+
     name = models.CharField(max_length=100)
 
     def __str__(self):
@@ -11,6 +16,8 @@ class ServiceCategory(models.Model):
 
 
 class Service(models.Model):
+    """Услуга, которую предоставляет студия"""
+
     name = models.CharField(max_length=150)
     category = models.ForeignKey(
         ServiceCategory,
@@ -41,13 +48,15 @@ class Service(models.Model):
 
 
 class Project(models.Model):
+    """Заявка клиента на выполнение услуги"""
+
     service = models.ForeignKey(
         Service,
         on_delete=models.CASCADE,
         related_name='projects'
     )
     owner = models.ForeignKey(
-        'auth.User',
+        settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
         related_name='projects'
     )
