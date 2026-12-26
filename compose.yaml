@@ -4,5 +4,3 @@ services:
     container_name: videostudio
     ports:
       - "8000:8000"
-    volumes:
-      - ./db.sqlite3:/app/db.sqlite3

@@ -13,6 +13,25 @@ from .pagination import ServicePagination
 from .serializers import ProjectSerializer, ServiceSerializer
 
 
+class CyrillicSearchFilter(SearchFilter):
+    """Фильтр поиска без учёта регистра, включая кириллицу"""
+
+    def filter_queryset(self, request, queryset, view):
+        search_terms = self.get_search_terms(request)
+
+        if not search_terms:
+            return queryset
+
+        found_ids = [
+            service.id for service in queryset
+            if all(
+                term.casefold() in service.name.casefold()
+                for term in search_terms
+            )
+        ]
+
+        return queryset.filter(pk__in=found_ids)
+
 # pylint: disable=too-many-ancestors
 class ServiceViewSet(viewsets.ReadOnlyModelViewSet):
     """Представление для получения и поиска услуг"""
@@ -22,7 +41,7 @@ class ServiceViewSet(viewsets.ReadOnlyModelViewSet):
     permission_classes = [AllowAny]
     pagination_class = ServicePagination
     filterset_class = ServiceFilter
-    filter_backends = [DjangoFilterBackend, SearchFilter]
+    filter_backends = [DjangoFilterBackend, CyrillicSearchFilter]
     search_fields = ['name']
 
     @action(methods=['GET'], detail=False)
@@ -60,10 +79,8 @@ class ServiceViewSet(viewsets.ReadOnlyModelViewSet):
         """Создаёт заявку на выбранную услугу"""
         service = self.get_object()
 
-        data = {
-            **request.data,
-            'service': service.id
-        }
+        data = request.data.copy()
+        data['service'] = service.id
 
         serializer = ProjectSerializer(
             data=data,
@@ -96,6 +113,8 @@ class ProjectViewSet(viewsets.ModelViewSet):
         service_id = self.request.query_params.get('service')
 
         if service_id:
+            if not service_id.isdecimal():
+                return queryset.none()
             queryset = queryset.filter(service_id=service_id)
 
         return queryset

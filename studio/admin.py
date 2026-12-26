@@ -4,7 +4,7 @@ from django.contrib import admin
 from import_export.admin import ImportExportModelAdmin
 from simple_history.admin import SimpleHistoryAdmin
 
-from .models import Service, ServiceCategory
+from .models import Project, Service, ServiceCategory
 from .resources import ServiceResource
 
 
@@ -21,6 +21,11 @@ class ServiceAdmin(ImportExportModelAdmin, SimpleHistoryAdmin):
     """Настройки управления услугами в административной панели"""
 
     resource_class = ServiceResource
+
+    def get_export_queryset(self, request):
+        """Возвращает услуги для экспорта, отсортированные по категории и названию"""
+        queryset = super().get_export_queryset(request)
+        return queryset.order_by('category__name', 'name', 'id')
 
     list_display = [
         'id',
@@ -68,3 +73,12 @@ class ServiceCategoryAdmin(admin.ModelAdmin):
     list_display = ['id', 'name']
     search_fields = ['name']
     inlines = [ServiceInline]
+
+
+@admin.register(Project)
+class ProjectAdmin(admin.ModelAdmin):
+    """Настройки управления заявками в административной панели"""
+
+    list_display = ['id', 'title', 'owner', 'service', 'budget']
+    search_fields = ['title', 'owner__username', 'service__name']
+    list_filter = ['service']

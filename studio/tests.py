@@ -83,6 +83,32 @@ class ProjectAPITests(APITestCase):
         self.assertEqual(response.status_code, 403)
         self.assertEqual(Project.objects.count(), 0)
 
+    def test_budget_threshold_depends_on_service(self):
+        """Одна и та же сумма проходит для монтажа и отклоняется для озвучки"""
+        voice = Service.objects.create(
+            name='Озвучка ролика',
+            category=self.category,
+            min_budget=7000
+        )
+        self.client.force_authenticate(user=self.user1)
+
+        response = self.client.post(self.url, {
+            'service': self.service.id,
+            'title': 'Монтаж',
+            'budget': '6000.00'
+        }, format='json')
+        self.assertEqual(response.status_code, 201)
+
+        response = self.client.post(self.url, {
+            'service': voice.id,
+            'title': 'Озвучка',
+            'budget': '6000.00'
+        }, format='json')
+        self.assertEqual(response.status_code, 400)
+        self.assertIn('budget', response.data)
+
+        self.assertEqual(Project.objects.get().service, self.service)
+
     def test_user_sees_only_own_projects(self):
         """Проверяет получение пользователем только своих заявок"""
         # Пользователь видит только свои заявки
