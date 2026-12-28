@@ -1,0 +1,208 @@
+[
+{
+  "model": "studio.servicecategory",
+  "pk": 1,
+  "fields": {
+    "name": "Видеомонтаж"
+  }
+},
+{
+  "model": "studio.servicecategory",
+  "pk": 2,
+  "fields": {
+    "name": "Озвучка"
+  }
+},
+{
+  "model": "studio.service",
+  "pk": 1,
+  "fields": {
+    "name": "Монтаж рекламного ролика",
+    "category": 1,
+    "min_budget": "5000.00",
+    "rush": true,
+    "max_days": 1,
+    "archived": false
+  }
+},
+{
+  "model": "studio.service",
+  "pk": 2,
+  "fields": {
+    "name": "Тестовая услуга",
+    "category": 1,
+    "min_budget": "3500.00",
+    "rush": false,
+    "max_days": 5,
+    "archived": false
+  }
+},
+{
+  "model": "studio.service",
+  "pk": 3,
+  "fields": {
+    "name": "Тестовая услуга",
+    "category": 1,
+    "min_budget": "4000.00",
+    "rush": false,
+    "max_days": 5,
+    "archived": false
+  }
+},
+{
+  "model": "studio.service",
+  "pk": 4,
+  "fields": {
+    "name": "Услуга 3",
+    "category": 1,
+    "min_budget": "4500.00",
+    "rush": false,
+    "max_days": 5,
+    "archived": false
+  }
+},
+{
+  "model": "studio.service",
+  "pk": 5,
+  "fields": {
+    "name": "Услуга 4",
+    "category": 1,
+    "min_budget": "5000.00",
+    "rush": false,
+    "max_days": 5,
+    "archived": false
+  }
+},
+{
+  "model": "studio.service",
+  "pk": 6,
+  "fields": {
+    "name": "Услуга 5",
+    "category": 1,
+    "min_budget": "5500.00",
+    "rush": false,
+    "max_days": 5,
+    "archived": false
+  }
+},
+{
+  "model": "studio.service",
+  "pk": 7,
+  "fields": {
+    "name": "Услуга 6",
+    "category": 1,
+    "min_budget": "6000.00",
+    "rush": false,
+    "max_days": 5,
+    "archived": false
+  }
+},
+{
+  "model": "studio.service",
+  "pk": 8,
+  "fields": {
+    "name": "Услуга 7",
+    "category": 1,
+    "min_budget": "6500.00",
+    "rush": false,
+    "max_days": 5,
+    "archived": false
+  }
+},
+{
+  "model": "studio.service",
+  "pk": 9,
+  "fields": {
+    "name": "Услуга 8",
+    "category": 1,
+    "min_budget": "7000.00",
+    "rush": false,
+    "max_days": 5,
+    "archived": false
+  }
+},
+{
+  "model": "studio.service",
+  "pk": 10,
+  "fields": {
+    "name": "Услуга 9",
+    "category": 1,
+    "min_budget": "7500.00",
+    "rush": false,
+    "max_days": 5,
+    "archived": false
+  }
+},
+{
+  "model": "studio.service",
+  "pk": 11,
+  "fields": {
+    "name": "Услуга 10",
+    "category": 1,
+    "min_budget": "8000.00",
+    "rush": false,
+    "max_days": 5,
+    "archived": false
+  }
+},
+{
+  "model": "studio.service",
+  "pk": 12,
+  "fields": {
+    "name": "Срочный монтаж соцсетей",
+    "category": 1,
+    "min_budget": "4500.00",
+    "rush": true,
+    "max_days": 2,
+    "archived": false
+  }
+},
+{
+  "model": "studio.service",
+  "pk": 13,
+  "fields": {
+    "name": "Долгий монтаж фильма",
+    "category": 1,
+    "min_budget": "12000.00",
+    "rush": false,
+    "max_days": 14,
+    "archived": false
+  }
+},
+{
+  "model": "studio.service",
+  "pk": 14,
+  "fields": {
+    "name": "Архивная цветокоррекция",
+    "category": 1,
+    "min_budget": "3000.00",
+    "rush": false,
+    "max_days": 4,
+    "archived": true
+  }
+},
+{
+  "model": "studio.service",
+  "pk": 15,
+  "fields": {
+    "name": "Озвучка ролика",
+    "category": 2,
+    "min_budget": "7000.00",
+    "rush": false,
+    "max_days": 5,
+    "archived": false
+  }
+},
+{
+  "model": "studio.service",
+  "pk": 16,
+  "fields": {
+    "name": "Срочная озвучка",
+    "category": 2,
+    "min_budget": "9000.00",
+    "rush": true,
+    "max_days": 1,
+    "archived": false
+  }
+}
+]

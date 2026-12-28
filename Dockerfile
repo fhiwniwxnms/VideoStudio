@@ -10,4 +10,4 @@ COPY . .
 
 EXPOSE 8000
 
-CMD ["sh", "-c", "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"]
+CMD ["sh", "-c", "python manage.py migrate && python manage.py shell -c \"from studio.models import Service; import subprocess; subprocess.run(['python', 'manage.py', 'loaddata', 'initial_data'], check=True) if not Service.objects.exists() else None\" && python manage.py runserver 0.0.0.0:8000"]
